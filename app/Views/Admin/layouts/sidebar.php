@@ -1,22 +1,25 @@
-<!-- app/Views/layouts/sidebar.php -->
 <ul class="navbar-nav bg-gradient-primary sidebar sidebar-dark accordion" id="accordionSidebar">
-    <li class="nav-item active">
-        <a class="nav-link" href="<?= base_url('/dashboard') ?>">
+    <!-- Admin Dashboard -->
+    <li class="nav-item <?= (uri_string() == 'adminDashboard') ? 'active' : '' ?>">
+        <a class="nav-link" href="<?= base_url('adminDashboard') ?>">
             <i class="fas fa-fw fa-tachometer-alt"></i>
-            <span>Dashboard</span>
+            <span>Admin Dashboard</span>
         </a>
     </li>
-    <li class="nav-item">
+
+    <!-- Barang -->
+    <li class="nav-item <?= (uri_string() == 'barang') ? 'active' : '' ?>">
         <a class="nav-link" href="<?= base_url('/barang') ?>">
             <i class="fas fa-fw fa-box"></i>
             <span>Barang</span>
         </a>
     </li>
-    <li class="nav-item">
-        <a class="nav-link" href="<?= base_url('/supplier') ?>">
+
+    <!-- Supplier -->
+    <li class="nav-item <?= (uri_string() == 'admin/supplier' || strpos(uri_string(), 'admin/supplier') === 0) ? 'active' : '' ?>">
+        <a class="nav-link" href="<?= base_url('/admin/supplier') ?>">
             <i class="fas fa-fw fa-truck"></i>
             <span>Supplier</span>
         </a>
     </li>
-    <!-- Add more menu items as needed -->
 </ul>

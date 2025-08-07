@@ -22,11 +22,14 @@ class AuthController extends BaseController
         $user = $model->where('username', $username)->first();
         if ($user && password_verify($password, $user['password'])) {
             $session->set([
-                'id'         => $user['id'],
-                'username'   => $user['username'],
-                'role'       => $user['role'],
-                'isLoggedIn' => true,
+                'current_user' => [
+                    'id'       => $user['id'],
+                    'username' => $user['username'],
+                    'role'     => $user['role'],
+                    'isLoggedIn' => true
+                ]
             ]);
+
             return redirect()->to($user['role'] === 'admin' ? '/adminDashboard' : '/staffDashboard');
         }
 

@@ -20,7 +20,7 @@
     <!-- Page Wrapper -->
     <div id="wrapper">
         <!-- Sidebar -->
-        <?= $this->include('layouts/sidebar') ?>
+        <?= $this->include('Admin/layouts/sidebar') ?>
         <!-- End of Sidebar -->
 
         <!-- Content Wrapper -->
@@ -28,7 +28,7 @@
             <!-- Main Content -->
             <div id="content">
                 <!-- Topbar -->
-                <?= $this->include('layouts/topbar') ?>
+                <?= $this->include('Admin/layouts/topbar') ?>
                 <!-- End of Topbar -->
 
                 <!-- Begin Page Content -->
@@ -40,7 +40,7 @@
             <!-- End of Main Content -->
 
             <!-- Footer -->
-            <?= $this->include('layouts/footer') ?>
+            <?= $this->include('Admin/layouts/footer') ?>
             <!-- End of Footer -->
         </div>
         <!-- End of Content Wrapper -->

@@ -1,5 +1,4 @@
-<!-- app/Views/dashboard/index.php -->
-<?= $this->extend('layouts/template') ?>
+<?= $this->extend('Admin/layouts/default') ?>
 
 <?= $this->section('title') ?>
 Admin Dashboard - Inventory ATK
