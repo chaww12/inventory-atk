@@ -23,11 +23,6 @@ Manajemen User - Inventory ATK
         </div>
     <?php endif; ?>
 
-        <!-- Tombol Tambah User -->
-    <a href="<?= base_url('admin/users/create') ?>" class="btn btn-success mb-3">
-        <i class="fas fa-plus"></i> Tambah User
-    </a>
-
     <!-- Tabel Daftar User -->
     <div class="card shadow mb-4">
         <div class="card-header py-3">

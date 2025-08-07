@@ -54,16 +54,14 @@ $routes->get('admin/barangmasuk/edit/(:num)', 'IncomingGoodsController::edit/$1'
 $routes->post('admin/barangmasuk/update/(:num)', 'IncomingGoodsController::update/$1');
 $routes->get('admin/barangmasuk/delete/(:num)', 'IncomingGoodsController::delete/$1');
 
-//Manajemen User
-$routes->get('admin/users', 'UsersController::index'); 
-$routes->get('admin/users/toggleStatus/(:num)', 'UsersController::toggleStatus/$1');
-$routes->get('admin/users/create', 'UsersController::create'); 
-$routes->post('admin/users/store', 'UsersController::store');  
-
 //Permintaan Barang
 $routes->get('admin/permintaan', 'RequestsController::index');
 $routes->get('admin/permintaan/confirm/(:num)', 'RequestsController::confirm/$1');
 $routes->get('admin/permintaan/reject/(:num)', 'RequestsController::reject/$1');
+
+//Manajemen User
+$routes->get('admin/users', 'UsersController::index'); 
+$routes->get('admin/users/toggleStatus/(:num)', 'UsersController::toggleStatus/$1');
 
 //Laporan Barang Masuk
 $routes->get('admin/laporan/barangmasuk', 'IncomingGoodsController::report');
