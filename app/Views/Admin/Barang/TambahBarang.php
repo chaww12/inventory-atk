@@ -21,28 +21,31 @@ Tambah Barang - Inventory ATK
                     <label for="name">Nama Barang</label>
                     <input type="text" class="form-control" id="name" name="name" placeholder="Masukkan Nama Barang" required>
                 </div>
+
+                <!-- Unit Barang -->
                 <div class="form-group">
                     <label for="unit_id">Unit Barang</label>
                     <select class="form-control" id="unit_id" name="unit_id" required>
                         <option value="">Pilih Unit</option>
-                        <option value="1">Unit 1</option>
-                        <option value="2">Unit 2</option>
-                        <!-- Add more units dynamically from your database if needed -->
+                        <?php foreach ($units as $unit): ?>
+                            <option value="<?= $unit['id'] ?>"><?= $unit['name'] ?></option>
+                        <?php endforeach; ?>
                     </select>
                 </div>
+
+                <!-- Kategori Barang -->
                 <div class="form-group">
                     <label for="category_id">Kategori Barang</label>
                     <select class="form-control" id="category_id" name="category_id" required>
                         <option value="">Pilih Kategori</option>
-                        <option value="1">Kategori 1</option>
-                        <option value="2">Kategori 2</option>
-                        <!-- Add more categories dynamically from your database if needed -->
+                        <?php foreach ($categories as $category): ?>
+                            <option value="<?= $category['id'] ?>"><?= $category['name'] ?></option>
+                        <?php endforeach; ?>
                     </select>
                 </div>
-                <div class="form-group">
-                    <label for="current_stock">Stok Barang</label>
-                    <input type="number" class="form-control" id="current_stock" name="current_stock" placeholder="Masukkan Stok Barang" required>
-                </div>
+
+                <!-- Stok Barang dihilangkan, stok default adalah 0 -->
+
                 <button type="submit" class="btn btn-primary">Simpan</button>
                 <a href="<?= base_url('/admin/barang') ?>" class="btn btn-secondary">Batal</a>
             </form>

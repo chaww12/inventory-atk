@@ -10,6 +10,12 @@ Barang - Inventory ATK
     <!-- Page Heading -->
     <h1 class="h3 mb-4 text-gray-800">Daftar Barang</h1>
 
+    <?php if (session()->getFlashdata('success')): ?>
+        <div class="alert alert-success">
+            <?= session()->getFlashdata('success') ?>
+        </div>
+    <?php endif; ?>
+
     <a href="<?= base_url('/admin/barang/create') ?>" class="btn btn-success mb-3">
         <i class="fas fa-plus"></i> Tambah Barang
     </a>
@@ -26,8 +32,8 @@ Barang - Inventory ATK
                         <tr>
                             <th>No</th>
                             <th>Nama Barang</th>
-                            <th>Kode Barang</th>
-                            <th>Harga</th>
+                            <th>Unit</th>
+                            <th>Kategori</th>
                             <th>Stok</th>
                             <th>Aksi</th>  <!-- Kolom untuk tombol Edit dan Hapus -->
                         </tr>
@@ -38,9 +44,9 @@ Barang - Inventory ATK
                             <tr>
                                 <td><?= $no++ ?></td> <!-- Nomor urut -->
                                 <td><?= $item['name'] ?></td>
-                                <td><?= $item['code'] ?></td>
-                                <td><?= number_to_currency($item['price'], 'IDR', 'id_ID') ?></td>
-                                <td><?= $item['stock'] ?></td>
+                                <td><?= $item['unit_name'] ?></td> <!-- Nama unit dari join -->
+                                <td><?= $item['category_name'] ?></td> <!-- Nama kategori dari join -->
+                                <td><?= $item['current_stock'] ?></td> <!-- Menampilkan stok barang -->
                                 <td>
                                     <!-- Tombol Edit -->
                                     <a href="<?= base_url('/admin/barang/edit/'.$item['id']) ?>" class="btn btn-warning btn-sm">

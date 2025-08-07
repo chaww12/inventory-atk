@@ -46,3 +46,4 @@ $routes->get('/admin/barang/edit/(:num)', 'ItemsController::edit/$1');
 $routes->post('/admin/barang/update/(:num)', 'ItemsController::update/$1');
 $routes->get('/admin/barang/delete/(:num)', 'ItemsController::delete/$1');
 
+
