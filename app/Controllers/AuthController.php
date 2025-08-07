@@ -27,6 +27,7 @@ class AuthController extends BaseController
                 'id' => $user['id'],
                 'username' => $user['username'],
                 'role' => $user['role'],
+                'status' => $user['status'],
                 'isLoggedIn' => true
             ];
 
@@ -36,10 +37,11 @@ class AuthController extends BaseController
                 'id' => $user['id'],
                 'username' => $user['username'],
                 'role' => $user['role'],
+                'status' => $user['status'],
                 'isLoggedIn' => true
             ]);
 
-            return redirect()->to($user['role'] === 'admin' ? '/adminDashboard' : '/staffDashboard');
+            return redirect()->to($user['role'] === 'admin' ? 'admin/dashboard' : 'staff/dashboard');
         }
 
         return redirect()->back()->with('error', 'Username atau password salah.');
