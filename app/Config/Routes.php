@@ -8,6 +8,7 @@ use CodeIgniter\Router\RouteCollection;
 
 $routes->get('/', 'AuthController::index');
 $routes->post('login', 'AuthController::login');
+$routes->get('auth/logout', 'AuthController::logout');
 
 $routes->get('adminDashboard', 'DashboardController::adminDashboard', ['filter' => 'role:admin']);
 $routes->get('staffDashboard', 'DashboardController::staffDashboard', ['filter' => 'role:pegawai']);
@@ -53,6 +54,17 @@ $routes->post('admin/barangmasuk/store', 'IncomingGoodsController::store');
 $routes->get('admin/barangmasuk/edit/(:num)', 'IncomingGoodsController::edit/$1');
 $routes->post('admin/barangmasuk/update/(:num)', 'IncomingGoodsController::update/$1');
 $routes->get('admin/barangmasuk/delete/(:num)', 'IncomingGoodsController::delete/$1');
+
+//Permintaan Barang
+$routes->get('admin/permintaan', 'RequestsController::index');
+$routes->get('admin/permintaan/confirm/(:num)', 'RequestsController::confirm/$1');
+
+//Laporan Barang Masuk
+$routes->get('admin/laporan/barangmasuk', 'IncomingGoodsController::report');
+
+//Laporan BarangKeluar
+$routes->get('admin/laporan/barangkeluar', 'RequestsController::report');
+
 
 
 
