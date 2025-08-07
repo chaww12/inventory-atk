@@ -35,6 +35,12 @@
                 </div>
             <?php endif; ?>
 
+            <?php if (session()->getFlashdata('success')): ?>
+              <div class="alert alert-success">
+                  <?= session()->getFlashdata('success') ?>
+              </div>
+          <?php endif; ?>
+
             <form 
             action="<?= site_url('login') ?>" 
             method="post" 
@@ -67,6 +73,10 @@
             >
                 Login
             </button>
+
+            <a href="<?= base_url('register') ?>" class="btn btn-link btn-user btn-block">
+                Register
+            </a>
             </form>
 
           </div>
