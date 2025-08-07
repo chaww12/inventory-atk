@@ -1,4 +1,4 @@
-<?php // app/Controllers/DashboardController.php
+<?php 
 namespace App\Controllers;
 
 class DashboardController extends BaseController
@@ -18,15 +18,33 @@ class DashboardController extends BaseController
         $supplierModel = new \App\Models\SuppliersModel();
         $itemModel = new \App\Models\ItemsModel();
         $incomingModel = new \App\Models\IncomingGoodsModel();
-        $outgoingModel = new \App\Models\RequestItemsModel(); 
+        $outgoingModel = new \App\Models\RequestItemsModel();
+        $requestsModel = new \App\Models\RequestsModel();  
+        $userModel = new \App\Models\UsersModel();
 
         $data['total_supplier'] = $supplierModel->countAll();
+
         $data['total_barang'] = $itemModel->countAll();
-        $data['total_barang_masuk'] = $incomingModel->countAll();
-        $data['total_barang_keluar'] = $outgoingModel->selectSum('quantity', 'total_quantity')->first()['total_quantity'];
+
+        $data['total_barang_masuk'] = $incomingModel
+            ->selectSum('quantity', 'total_quantity') 
+            ->first()['total_quantity']; 
+
+        $data['total_barang_keluar'] = $outgoingModel
+            ->selectSum('request_items.quantity', 'total_quantity')  
+            ->join('requests', 'requests.id = request_items.request_id')
+            ->where('requests.status', 'confirmed') 
+            ->first()['total_quantity'];
+
         $data['total_stok'] = $itemModel->selectSum('current_stock', 'sum_stock')->first()['sum_stock'];
+
+        $data['total_staff'] = $userModel->where('role', 'pegawai')->countAllResults();
 
         return view('Admin/AdminDashboard', $data);
     }
 
+    public function staffDashboard()
+    {
+        return view('Staff/StaffDashboard');
+    }
 }

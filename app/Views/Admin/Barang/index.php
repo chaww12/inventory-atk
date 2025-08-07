@@ -35,18 +35,18 @@ Barang - Inventory ATK
                             <th>Unit</th>
                             <th>Kategori</th>
                             <th>Stok</th>
-                            <th>Aksi</th>  <!-- Kolom untuk tombol Edit dan Hapus -->
+                            <th>Aksi</th>  
                         </tr>
                     </thead>
                     <tbody>
                         <?php $no = 1; ?>
                         <?php foreach ($items as $item): ?>
                             <tr>
-                                <td><?= $no++ ?></td> <!-- Nomor urut -->
+                                <td><?= $no++ ?></td> 
                                 <td><?= $item['name'] ?></td>
-                                <td><?= $item['unit_name'] ?></td> <!-- Nama unit dari join -->
-                                <td><?= $item['category_name'] ?></td> <!-- Nama kategori dari join -->
-                                <td><?= $item['current_stock'] ?></td> <!-- Menampilkan stok barang -->
+                                <td><?= $item['unit_name'] ?></td> 
+                                <td><?= $item['category_name'] ?></td> 
+                                <td><?= $item['current_stock'] ?></td> 
                                 <td>
                                     <!-- Tombol Edit -->
                                     <a href="<?= base_url('/admin/barang/edit/'.$item['id']) ?>" class="btn btn-warning btn-sm">

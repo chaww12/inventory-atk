@@ -10,10 +10,9 @@ $routes->get('/', 'AuthController::index');
 $routes->post('login', 'AuthController::login');
 $routes->get('auth/logout', 'AuthController::logout');
 
-$routes->get('adminDashboard', 'DashboardController::adminDashboard', ['filter' => 'role:admin']);
-$routes->get('staffDashboard', 'DashboardController::staffDashboard', ['filter' => 'role:pegawai']);
-
 //Routes Admin
+
+$routes->get('adminDashboard', 'DashboardController::adminDashboard', ['filter' => 'role:admin']);
 
 // Kategori
 $routes->get('/admin/kategori', 'CategoriesController::index');
@@ -64,6 +63,7 @@ $routes->post('admin/users/store', 'UsersController::store');
 //Permintaan Barang
 $routes->get('admin/permintaan', 'RequestsController::index');
 $routes->get('admin/permintaan/confirm/(:num)', 'RequestsController::confirm/$1');
+$routes->get('admin/permintaan/reject/(:num)', 'RequestsController::reject/$1');
 
 //Laporan Barang Masuk
 $routes->get('admin/laporan/barangmasuk', 'IncomingGoodsController::report');
@@ -71,6 +71,19 @@ $routes->get('admin/laporan/barangmasuk', 'IncomingGoodsController::report');
 //Laporan BarangKeluar
 $routes->get('admin/laporan/barangkeluar', 'RequestsController::report');
 
+
+//Routes Staff
+
+$routes->get('staffDashboard', 'DashboardController::staffDashboard', ['filter' => 'role:pegawai']);
+$routes->get('staff/barang', 'ItemsController::staffIndex', ['filter' => 'role:pegawai']);
+
+// Permintaan Barang
+$routes->get('staff/permintaan', 'RequestsController::staffIndex', ['filter' => 'role:pegawai']);
+$routes->get('staff/permintaan/create', 'RequestsController::staffCreate', ['filter' => 'role:pegawai']);
+$routes->post('staff/permintaan/store', 'RequestsController::staffStore', ['filter' => 'role:pegawai']);
+$routes->get('staff/permintaan/edit/(:num)', 'RequestsController::staffEdit/$1', ['filter' => 'role:pegawai']);
+$routes->post('staff/permintaan/update/(:num)', 'RequestsController::staffUpdate/$1', ['filter' => 'role:pegawai']);
+$routes->get('staff/dashboard', 'RequestsController::staffDashboard', ['filter' => 'role:pegawai']);
 
 
 

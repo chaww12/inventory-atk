@@ -1,5 +1,4 @@
 <?php
-// app/Models/RequestsModel.php
 namespace App\Models;
 
 use CodeIgniter\Model;

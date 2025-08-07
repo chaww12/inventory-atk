@@ -29,6 +29,12 @@
             <h1 class="h4 text-gray-900 mb-2">Selamat Datang</h1>
             <h1 class="h4 text-gray-900 mb-4">di Sistem Inventory ATK</h1>
 
+            <?php if (session()->getFlashdata('error')): ?>
+                <div class="alert alert-danger">
+                    <?= session()->getFlashdata('error') ?>
+                </div>
+            <?php endif; ?>
+
             <form 
             action="<?= site_url('login') ?>" 
             method="post" 
