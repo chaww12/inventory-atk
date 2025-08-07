@@ -15,7 +15,7 @@
             <i class="fas fa-fw fa-tachometer-alt"></i>
             <span>Admin Dashboard</span>
         </a>
-        <hr class="sidebar-divider">
+        <hr class="sidebar-divider mt-0 mb-1">
     </li>
 
     <!-- Segmen: Barang -->
@@ -23,36 +23,33 @@
         Barang
     </div>
 
-    <li class="nav-item <?= (uri_string() == 'admin/barang') ? 'active' : '' ?>">
-        <a class="nav-link" href="<?= base_url('/admin/barang') ?>">
+    <!-- Barang -->
+    <li class="nav-item <?= (uri_string() == 'admin/barang' || uri_string() == 'admin/kategori' || uri_string() == 'admin/unit') ? 'active' : '' ?>">
+        <a class="nav-link" href="#" data-toggle="collapse" data-target="#barangSubMenu" aria-expanded="true" aria-controls="barangSubMenu">
             <i class="fas fa-fw fa-box"></i>
             <span>Barang</span>
         </a>
-        <hr class="sidebar-divider">
+        <div id="barangSubMenu" class="collapse <?= (uri_string() == 'admin/barang' || uri_string() == 'admin/kategori' || uri_string() == 'admin/unit') ? 'show' : '' ?>" aria-labelledby="headingBarang" data-parent="#accordionSidebar">
+            <div class="bg-white py-2 collapse-inner rounded">
+                <a class="collapse-item <?= (uri_string() == 'admin/barang') ? 'active' : '' ?>" href="<?= base_url('/admin/barang') ?>">Barang</a>
+                <a class="collapse-item <?= (uri_string() == 'admin/kategori') ? 'active' : '' ?>" href="<?= base_url('/admin/kategori') ?>">Kategori</a>
+                <a class="collapse-item <?= (uri_string() == 'admin/unit') ? 'active' : '' ?>" href="<?= base_url('/admin/unit') ?>">Unit</a>
+            </div>
+        </div>
+        <hr class="sidebar-divider mt-0 mb-1">
     </li>
 
-    <li class="nav-item <?= (uri_string() == 'admin/kategori') ? 'active' : '' ?>">
-        <a class="nav-link" href="<?= base_url('/admin/kategori') ?>">
-            <i class="fas fa-fw fa-tags"></i>
-            <span>Kategori</span>
-        </a>
-        <hr class="sidebar-divider">
-    </li>
+    <!-- Segmen: Supplier -->
+    <div class="sidebar-heading text-white">
+        Supplier
+    </div>
 
-    <li class="nav-item <?= (uri_string() == 'admin/unit') ? 'active' : '' ?>">
-        <a class="nav-link" href="<?= base_url('/admin/unit') ?>">
-            <i class="fas fa-fw fa-cogs"></i>
-            <span>Unit</span>
-        </a>
-        <hr class="sidebar-divider">
-    </li>
-
-    <li class="nav-item <?= (uri_string() == 'admin/supplier' || strpos(uri_string(), 'admin/supplier') === 0) ? 'active' : '' ?>">
+    <li class="nav-item <?= (uri_string() == 'admin/supplier') ? 'active' : '' ?>">
         <a class="nav-link" href="<?= base_url('/admin/supplier') ?>">
             <i class="fas fa-fw fa-truck"></i>
             <span>Supplier</span>
         </a>
-        <hr class="sidebar-divider">
+        <hr class="sidebar-divider mt-0 mb-1">
     </li>
 
     <!-- Segmen: Stok dan Permintaan -->
@@ -65,7 +62,7 @@
             <i class="fas fa-fw fa-rocket"></i>
             <span>Barang Masuk</span>
         </a>
-        <hr class="sidebar-divider">
+        <hr class="sidebar-divider mt-0 mb-1">
     </li>
 
     <li class="nav-item <?= (uri_string() == 'admin/permintaan') ? 'active' : '' ?>">
@@ -73,7 +70,7 @@
             <i class="fas fa-fw fa-archive"></i>
             <span>Permintaan Barang</span>
         </a>
-        <hr class="sidebar-divider">
+        <hr class="sidebar-divider mt-0 mb-1">
     </li>
 
     <!-- Segmen: Laporan -->
@@ -92,7 +89,20 @@
                 <a class="collapse-item <?= (uri_string() == 'admin/laporan/barangkeluar') ? 'active' : '' ?>" href="<?= base_url('/admin/laporan/barangkeluar') ?>">Laporan Barang Keluar</a>
             </div>
         </div>
-        <hr class="sidebar-divider">
+        <hr class="sidebar-divider mt-0 mb-1">
+    </li>
+
+    <!-- Segmen: Manajemen User -->
+    <div class="sidebar-heading text-white">
+        Manajemen User
+    </div>
+
+    <li class="nav-item <?= (uri_string() == 'admin/users') ? 'active' : '' ?>">
+        <a class="nav-link" href="<?= base_url('/admin/users') ?>">
+            <i class="fas fa-fw fa-users"></i>
+            <span>Manajemen User</span>
+        </a>
+        <hr class="sidebar-divider mt-0 mb-1">
     </li>
 
 </ul>

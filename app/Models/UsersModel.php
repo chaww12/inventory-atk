@@ -1,5 +1,5 @@
 <?php
-// app/Models/UsersModel.php
+
 namespace App\Models;
 
 use CodeIgniter\Model;
@@ -16,9 +16,8 @@ class UsersModel extends Model
     protected $allowedFields = [
         'username',
         'password',
-        'name',
         'role',
-        'is_active',
+        'status',
     ];
 
     protected $useTimestamps = true;
