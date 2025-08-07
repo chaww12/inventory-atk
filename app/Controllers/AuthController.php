@@ -20,7 +20,7 @@ class AuthController extends BaseController
         $password = $this->request->getPost('password');
 
         $user = $model->where('username', $username)->first();
-        if ($user && password_verify($password, $user['password_hash'])) {
+        if ($user && password_verify($password, $user['password'])) {
             $session->set([
                 'id'         => $user['id'],
                 'username'   => $user['username'],
