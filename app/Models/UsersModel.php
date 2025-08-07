@@ -15,7 +15,7 @@ class UsersModel extends Model
 
     protected $allowedFields = [
         'username',
-        'password_hash',
+        'password',
         'name',
         'role',
         'is_active',
