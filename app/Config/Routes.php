@@ -14,6 +14,22 @@ $routes->get('staffDashboard', 'DashboardController::staffDashboard', ['filter' 
 
 //Routes Admin
 
+// Kategori
+$routes->get('/admin/kategori', 'CategoriesController::index');
+$routes->get('/admin/kategori/create', 'CategoriesController::create');
+$routes->post('/admin/kategori/store', 'CategoriesController::store');
+$routes->get('/admin/kategori/edit/(:num)', 'CategoriesController::edit/$1');
+$routes->post('/admin/kategori/update/(:num)', 'CategoriesController::update/$1');
+$routes->get('/admin/kategori/delete/(:num)', 'CategoriesController::delete/$1');
+
+// Unit
+$routes->get('/admin/unit', 'UnitsController::index');
+$routes->get('/admin/unit/create', 'UnitsController::create');
+$routes->post('/admin/unit/store', 'UnitsController::store');
+$routes->get('/admin/unit/edit/(:num)', 'UnitsController::edit/$1');
+$routes->post('/admin/unit/update/(:num)', 'UnitsController::update/$1');
+$routes->get('/admin/unit/delete/(:num)', 'UnitsController::delete/$1');
+
 //Supplier
 $routes->get('/admin/supplier', 'SuppliersController::index');
 $routes->get('/admin/supplier/create', 'SuppliersController::create');
@@ -21,3 +37,12 @@ $routes->post('/admin/supplier/store', 'SuppliersController::store');
 $routes->get('/admin/supplier/edit/(:num)', 'SuppliersController::edit/$1');
 $routes->post('/admin/supplier/update/(:num)', 'SuppliersController::update/$1');
 $routes->get('/admin/supplier/delete/(:num)', 'SuppliersController::delete/$1');
+
+//Barang
+$routes->get('/admin/barang', 'ItemsController::index');
+$routes->get('/admin/barang/create', 'ItemsController::create');
+$routes->post('/admin/barang/store', 'ItemsController::store');
+$routes->get('/admin/barang/edit/(:num)', 'ItemsController::edit/$1');
+$routes->post('/admin/barang/update/(:num)', 'ItemsController::update/$1');
+$routes->get('/admin/barang/delete/(:num)', 'ItemsController::delete/$1');
+
