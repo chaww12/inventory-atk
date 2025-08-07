@@ -45,6 +45,15 @@ class DashboardController extends BaseController
 
     public function staffDashboard()
     {
-        return view('Staff/StaffDashboard');
+        $requestsModel = new \App\Models\RequestsModel();
+
+        $staffId = session()->get('current_user')['id'];
+
+        $data['pending_requests'] = $requestsModel->where('user_id', $staffId)->where('status', 'pending')->countAllResults();
+        $data['approved_requests'] = $requestsModel->where('user_id', $staffId)->where('status', 'confirmed')->countAllResults();
+        $data['rejected_requests'] = $requestsModel->where('user_id', $staffId)->where('status', 'rejected')->countAllResults();
+
+        return view('Staff/StaffDashboard', $data);
     }
+
 }
