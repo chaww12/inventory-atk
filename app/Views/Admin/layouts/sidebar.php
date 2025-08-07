@@ -45,11 +45,20 @@
         <hr class="sidebar-divider">
     </li>
 
-        <!-- Supplier -->
+    <!-- Supplier -->
     <li class="nav-item <?= (uri_string() == 'admin/supplier' || strpos(uri_string(), 'admin/supplier') === 0) ? 'active' : '' ?>">
         <a class="nav-link" href="<?= base_url('/admin/supplier') ?>">
             <i class="fas fa-fw fa-truck"></i>
             <span>Supplier</span>
+        </a>
+        <hr class="sidebar-divider">
+    </li>
+
+    <!-- Barang Masuk -->
+    <li class="nav-item <?= (uri_string() == 'admin/barangmasuk') ? 'active' : '' ?>">
+        <a class="nav-link" href="<?= base_url('/admin/barangmasuk') ?>">
+            <i class="fas fa-fw fa-rocket"></i>
+            <span>Barang Masuk</span>
         </a>
         <hr class="sidebar-divider">
     </li>

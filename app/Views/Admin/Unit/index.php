@@ -49,7 +49,7 @@ Unit - Inventory ATK
                                     <!-- Tombol Hapus -->
                                     <a href="<?= base_url('/admin/unit/delete/'.$unit['id']) ?>" class="btn btn-danger btn-sm" onclick="return confirm('Apakah Anda yakin ingin menghapus unit ini?')">
                                         <i class="fas fa-trash"></i> Hapus
-                                    <
+                                    </a>
                                 </td>
                             </tr>
                         <?php endforeach; ?>

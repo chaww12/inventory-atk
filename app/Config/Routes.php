@@ -46,4 +46,13 @@ $routes->get('/admin/barang/edit/(:num)', 'ItemsController::edit/$1');
 $routes->post('/admin/barang/update/(:num)', 'ItemsController::update/$1');
 $routes->get('/admin/barang/delete/(:num)', 'ItemsController::delete/$1');
 
+//Barang Masuk
+$routes->get('admin/barangmasuk', 'IncomingGoodsController::index');
+$routes->get('admin/barangmasuk/create', 'IncomingGoodsController::create');
+$routes->post('admin/barangmasuk/store', 'IncomingGoodsController::store');
+$routes->get('admin/barangmasuk/edit/(:num)', 'IncomingGoodsController::edit/$1');
+$routes->post('admin/barangmasuk/update/(:num)', 'IncomingGoodsController::update/$1');
+$routes->get('admin/barangmasuk/delete/(:num)', 'IncomingGoodsController::delete/$1');
+
+
 
