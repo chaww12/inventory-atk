@@ -23,6 +23,11 @@
       <div class="col-xl-5 col-lg-6 col-md-10">
         <div class="card o-hidden border-0 shadow-lg my-5">
           <div class="card-body p-5 text-center">
+
+            <div class="text-center mb-4">
+              <img src="<?= base_url('image/logo.png') ?>" alt="Logo" style="max-width: 300px;">
+            </div>
+
             <h1 class="h4 text-gray-900 mb-2">Registrasi</h1>
             <hr>
 

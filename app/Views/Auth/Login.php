@@ -26,6 +26,11 @@
 
         <div class="card o-hidden border-0 shadow-lg my-5">
           <div class="card-body p-5 text-center">
+
+            <div class="text-center mb-4">
+              <img src="<?= base_url('image/logo.png') ?>" alt="Logo" style="max-width: 300px;">
+            </div>
+
             <h1 class="h4 text-gray-900 mb-2">Selamat Datang</h1>
             <h1 class="h4 text-gray-900 mb-4">di Sistem Inventory ATK</h1>
 

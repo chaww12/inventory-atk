@@ -1,8 +1,8 @@
 <ul class="navbar-nav bg-gradient-primary sidebar sidebar-dark accordion" id="accordionSidebar">
     <!-- Title SI INVENTORY ATK -->
-    <div class="sidebar-heading text-center text-white my-4">
-        <h5>Sistem Informasi Inventory</h5>
-    </div>
+            <div class="text-center mb-4 mt-5">
+              <img src="<?= base_url('image/logo.png') ?>" alt="Logo" style="max-width: 200px;">
+            </div>
 
     <!-- Subtitle STAFF -->
     <div class="sidebar-heading text-center text-white mb-4">
