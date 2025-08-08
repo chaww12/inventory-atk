@@ -10,8 +10,8 @@
     </div>
 
     <!-- Admin Dashboard -->
-    <li class="nav-item <?= (uri_string() == 'adminDashboard') ? 'active' : '' ?>">
-        <a class="nav-link" href="<?= base_url('adminDashboard') ?>">
+    <li class="nav-item <?= (uri_string() == 'admin/dashboard') ? 'active' : '' ?>">
+        <a class="nav-link" href="<?= base_url('admin/dashboard') ?>">
             <i class="fas fa-fw fa-tachometer-alt"></i>
             <span>Admin Dashboard</span>
         </a>
@@ -78,7 +78,7 @@
         Laporan
     </div>
 
-    <li class="nav-item <?= (uri_string() == 'admin/laporan') ? 'active' : '' ?>">
+    <li class="nav-item <?= (uri_string() == 'admin/laporan/barangmasuk') ? 'active' : '' ?>">
         <a class="nav-link" href="#" data-toggle="collapse" data-target="#laporanMenu" aria-expanded="true" aria-controls="laporanMenu">
             <i class="fas fa-fw fa-chart-bar"></i>
             <span>Laporan</span>

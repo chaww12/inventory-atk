@@ -20,9 +20,18 @@ class IncomingGoodsModel extends Model
         'date',
     ];
 
-    // Mengaktifkan penggunaan timestamp (created_at dan updated_at)
     protected $useTimestamps = true;
     protected $dateFormat    = 'datetime';
     protected $createdField  = 'created_at';
-    protected $updatedField  = 'updated_at';  // Pastikan kolom updated_at diatur
+    protected $updatedField  = 'updated_at'; 
+
+    public function getGoodsWithSupplierAndItem()
+    {
+        return $this->db->table($this->table)
+            ->select('incoming_goods.*, items.name as item_name, suppliers.name as supplier_name')
+            ->join('items', 'items.id = incoming_goods.item_id')
+            ->join('suppliers', 'suppliers.id = incoming_goods.supplier_id')
+            ->get()
+            ->getResultArray();
+    }
 }
