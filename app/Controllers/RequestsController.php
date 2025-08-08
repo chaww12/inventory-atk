@@ -194,4 +194,39 @@ class RequestsController extends BaseController
         return redirect()->to('/staff/permintaan')->with('success', 'Permintaan barang berhasil diperbarui.');
     }
 
+    public function report()
+    {
+        $startDate = $this->request->getGet('start_date');
+        $endDate = $this->request->getGet('end_date');
+
+        $builder = $this->requestsModel
+            ->select('requests.*, users.username as user_name')
+            ->join('users', 'users.id = requests.user_id', 'left')
+            ->where('requests.status', 'confirmed');  // Only show confirmed requests
+
+        // Filter by date range if start and end dates are provided
+        if ($startDate && $endDate) {
+            $startDateTime = $startDate . ' 00:00:00'; // Start of the day
+            $endDateTime = $endDate . ' 23:59:59'; // End of the day
+
+            $builder->where('requests.confirmed_at >=', $startDateTime)
+                    ->where('requests.confirmed_at <=', $endDateTime);
+        }
+
+        // Get all the requests that match the filter
+        $requests = $builder->findAll();
+
+        // Get details of items in each request
+        foreach ($requests as &$request) {
+            $request['items'] = $this->requestItemsModel->getItemsWithDetails($request['id']);
+        }
+
+        return view('Admin/Laporan/LaporanBarangKeluar', [
+            'requests' => $requests,
+            'startDate' => $startDate,
+            'endDate' => $endDate
+        ]);
+    }
+
+
 }
