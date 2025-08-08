@@ -1,5 +1,5 @@
 <?php
-// app/Models/SuppliersModel.php
+
 namespace App\Models;
 
 use CodeIgniter\Model;

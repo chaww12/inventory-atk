@@ -18,12 +18,10 @@ class RoleFilter implements FilterInterface
     {
         $session = session();
 
-        // Not logged in → redirect to login
         if (! $session->get('isLoggedIn')) {
             return redirect()->to('/login');
         }
 
-        // If role argument provided and user role not in allowed list → redirect
         if ($arguments && ! in_array($session->get('role'), $arguments)) {
             return redirect()->to('/login');
         }

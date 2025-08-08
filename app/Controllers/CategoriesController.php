@@ -1,4 +1,4 @@
-<?php // app/Controllers/CategoriesController.php
+<?php 
 namespace App\Controllers;
 
 use App\Models\CategoriesModel;

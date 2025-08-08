@@ -1,4 +1,4 @@
-<?php // app/Controllers/RequestsController.php
+<?php 
 namespace App\Controllers;
 
 use App\Models\RequestsModel;
@@ -202,21 +202,18 @@ class RequestsController extends BaseController
         $builder = $this->requestsModel
             ->select('requests.*, users.username as user_name')
             ->join('users', 'users.id = requests.user_id', 'left')
-            ->where('requests.status', 'confirmed');  // Only show confirmed requests
+            ->where('requests.status', 'confirmed');
 
-        // Filter by date range if start and end dates are provided
         if ($startDate && $endDate) {
-            $startDateTime = $startDate . ' 00:00:00'; // Start of the day
-            $endDateTime = $endDate . ' 23:59:59'; // End of the day
+            $startDateTime = $startDate . ' 00:00:00'; 
+            $endDateTime = $endDate . ' 23:59:59'; 
 
             $builder->where('requests.confirmed_at >=', $startDateTime)
                     ->where('requests.confirmed_at <=', $endDateTime);
         }
 
-        // Get all the requests that match the filter
         $requests = $builder->findAll();
 
-        // Get details of items in each request
         foreach ($requests as &$request) {
             $request['items'] = $this->requestItemsModel->getItemsWithDetails($request['id']);
         }

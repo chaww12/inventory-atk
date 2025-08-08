@@ -1,4 +1,4 @@
-<?php // app/Controllers/SuppliersController.php
+<?php 
 namespace App\Controllers;
 
 use App\Models\SuppliersModel;

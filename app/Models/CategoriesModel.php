@@ -1,5 +1,5 @@
 <?php
-// app/Models/CategoriesModel.php
+
 namespace App\Models;
 
 use CodeIgniter\Model;
